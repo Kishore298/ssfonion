@@ -1,0 +1,97 @@
+import { BUSINESS_CONTACT } from '../data/navigation';
+import { normalizeIndianPhone } from '../lib/validation';
+
+const BOOKING_API_URL = import.meta.env.VITE_BOOKING_API_URL?.trim() || '';
+const BOOKING_MODE = import.meta.env.VITE_BOOKING_MODE?.trim() || 'whatsapp';
+const WHATSAPP_TARGET =
+  import.meta.env.VITE_WHATSAPP_NUMBER?.trim() || BUSINESS_CONTACT.whatsappNumber;
+
+export function buildWhatsAppEnquiryUrl(payload) {
+  const divider = '────────────────────────';
+  const message = [
+    '*SSF ONION — WHOLESALE LOAD ENQUIRY*',
+    divider,
+    `*Name:* ${payload.fullName}`,
+    `*Phone:* ${payload.formattedPhone}`,
+    `*Zone:* ${payload.zone} Zone`,
+    `*Load Qty:* ${payload.loadQuantity}`,
+    divider,
+    "Please share today's Nashik mandi rates & dispatch slot details.",
+  ].join('\n');
+
+  return `https://wa.me/${WHATSAPP_TARGET}?text=${encodeURIComponent(message)}`;
+}
+
+export function getBookingIntegrationMode() {
+  if (BOOKING_API_URL) return 'api';
+  if (BOOKING_MODE === 'whatsapp' || !BOOKING_API_URL) return 'whatsapp';
+  return 'whatsapp';
+}
+
+export async function submitBookingEnquiry(formData) {
+  const normalizedPhone = normalizeIndianPhone(formData.phone);
+  const formattedPhone = normalizedPhone ? `+91 ${normalizedPhone}` : formData.phone.trim();
+
+  const payload = {
+    fullName: formData.fullName.trim(),
+    phone: formattedPhone,
+    formattedPhone,
+    zone: formData.zone,
+    loadQuantity: formData.loadQuantity,
+    source: 'ssf-onion-web',
+    submittedAt: new Date().toISOString(),
+  };
+
+  const whatsappUrl = buildWhatsAppEnquiryUrl(payload);
+  const mode = getBookingIntegrationMode();
+
+  if (mode === 'api') {
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+
+    try {
+      const response = await fetch(BOOKING_API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text().catch(() => '');
+        throw new Error(
+          errorText || `Booking API responded with status ${response.status}.`
+        );
+      }
+
+      const data = await response.json().catch(() => ({}));
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      return {
+        ok: true,
+        mode: 'api',
+        referenceId: data.referenceId || data.id || null,
+        whatsappUrl,
+        payload,
+      };
+    } catch (err) {
+      if (err.name === 'AbortError') {
+        throw new Error('Request timed out. Please try again or contact us on WhatsApp.');
+      }
+      throw err;
+    } finally {
+      window.clearTimeout(timeoutId);
+    }
+  }
+
+  const popup = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  return {
+    ok: true,
+    mode: 'whatsapp',
+    popupBlocked: !popup,
+    whatsappUrl,
+    payload,
+  };
+}

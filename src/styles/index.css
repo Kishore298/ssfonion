@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ssf-primary: #A9470A;
+  --ssf-primary-hover: #913B07;
+  --ssf-secondary: #FDBAC4;
+  --ssf-surface: #FCF8EC;
+  --ssf-surface-warm: #F7F0DC;
+  --ssf-surface-container: #FFFFFF;
+  --ssf-text-main: #141414;
+  --ssf-text-muted: #574239;
+  --ssf-border-subtle: #DDC1B5;
+  --ssf-footer-bg: #141414;
+  --ssf-footer-text: #FCF8EC;
+  --ssf-whatsapp: #25D366;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      scroll-padding-top: 88px;
+    }
+  }
+
+  body {
+    background-color: var(--ssf-surface);
+    color: var(--ssf-text-main);
+    overflow-x: hidden;
+  }
+}
+
+/* Authentic subtle wholesale paper-grain backdrop texture */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(169, 71, 10, 0.05) 1px, transparent 0),
+    radial-gradient(rgba(87, 66, 57, 0.035) 1px, transparent 0);
+  background-size: 20px 20px, 14px 14px;
+  background-position: 0 0, 7px 7px;
+}
+
+/* Interactive map SVG transitions */
+.zone-region {
+  transition: fill 180ms ease-out, stroke-width 180ms ease-out, filter 180ms ease-out;
+  cursor: pointer;
+}
+
+.zone-region:focus-visible {
+  outline: 3px solid #141414;
+  outline-offset: 2px;
+}
+
+.zone-pin {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  cursor: pointer;
+}
+
+.zone-pin.is-active {
+  transform: scale(1.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .zone-region,
+  .zone-pin {
+    transition: none;
+  }
+}

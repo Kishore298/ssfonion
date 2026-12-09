@@ -1,0 +1,80 @@
+export const ZONES = [
+  {
+    id: 'chennai',
+    number: 1,
+    name: 'Chennai Zone',
+    shortName: 'Chennai',
+    hubDistrictName: 'Chennai',
+    pinLabel: 'Chennai',
+    region: 'North-East Coast',
+    formValue: 'Chennai',
+    defaultFill: '#FFE4D6',
+    labelOffset: { dx: -8, dy: 14, width: 66 },
+    description:
+      'Localized Stock Booking Point centered at Chennai, serving Koyambedu, northern coastal mandis, and metropolitan wholesale buyers with direct Nashik dispatch.',
+    hubFocus: 'Metropolitan & North-East Coastal Markets',
+  },
+  {
+    id: 'trichy',
+    number: 2,
+    name: 'Trichy Zone',
+    shortName: 'Trichy',
+    hubDistrictName: 'Tiruchirappalli',
+    pinLabel: 'Trichy',
+    region: 'Central Hub',
+    formValue: 'Trichy',
+    defaultFill: '#FFE7EC',
+    labelOffset: { dx: -14, dy: 14, width: 58 },
+    description:
+      'Central Tamil Nadu Stock Booking Point centered at Tiruchirappalli, acting as a fast cross-dispatch hub connecting central mandis with co-buying and full-load dispatches.',
+    hubFocus: 'Central Tamil Nadu Distribution Corridor',
+  },
+  {
+    id: 'kongu',
+    number: 3,
+    name: 'Kongu Zone',
+    shortName: 'Kongu',
+    hubDistrictName: 'Erode',
+    pinLabel: 'Erode',
+    region: 'Western Belt',
+    formValue: 'Kongu',
+    defaultFill: '#F5EFE0',
+    labelOffset: { dx: 0, dy: 14, width: 58 },
+    description:
+      'Western Tamil Nadu Stock Booking Point marked at Erode, serving high-turnover Kongu wholesale markets with clubbed 10–15 ton and full-lorry bookings.',
+    hubFocus: 'Western Industrial & Agricultural Belt',
+  },
+  {
+    id: 'delta',
+    number: 4,
+    name: 'Delta Zone',
+    shortName: 'Delta',
+    hubDistrictName: 'Thanjavur',
+    pinLabel: 'Thanjavur',
+    region: 'East-Central Coast',
+    formValue: 'Delta',
+    defaultFill: '#FFF1E8',
+    labelOffset: { dx: 20, dy: 14, width: 78 },
+    description:
+      'East-Central Stock Booking Point marked at Thanjavur, enabling Delta region traders to book shared loads closer to home without heavy long-haul capital lock-in.',
+    hubFocus: 'East-Central Coastal Mandi Network',
+  },
+  {
+    id: 'madurai',
+    number: 5,
+    name: 'Madurai Zone',
+    shortName: 'Madurai',
+    hubDistrictName: 'Madurai',
+    pinLabel: 'Madurai',
+    region: 'Southern Markets',
+    formValue: 'Madurai',
+    defaultFill: '#FDE2D8',
+    labelOffset: { dx: 0, dy: 14, width: 66 },
+    description:
+      'Southern Tamil Nadu Stock Booking Point centered at Madurai, supplying southern district wholesalers and retail mandi partners with fresher, faster arrivals.',
+    hubFocus: 'Southern District Wholesale Hubs',
+  },
+];
+
+export const ZONE_BY_ID = Object.fromEntries(ZONES.map((z) => [z.id, z]));
+export const ZONE_BY_FORM_VALUE = Object.fromEntries(ZONES.map((z) => [z.formValue, z]));
