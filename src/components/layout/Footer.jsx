@@ -73,38 +73,44 @@ export function Footer() {
               Get today’s Nashik mandi wholesale onion rates, zonal slot availability, and dispatch
               schedules directly on WhatsApp or follow us.
             </p>
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <div className="flex flex-col items-start gap-3 pt-1">
               <a
                 href={whatsappRateUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-whatsapp text-on-whatsapp border-2 border-secondary px-4 py-2 font-label text-label-sm hover:bg-whatsapp-hover transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-whatsapp text-on-whatsapp border-2 border-secondary px-4 py-2 font-label text-label-sm hover:bg-whatsapp-hover transition-colors whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>WhatsApp Updates</span>
               </a>
 
-              <a
-                href={BUSINESS_CONTACT.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow SSF Onion on Instagram"
-                title="SSF Onion on Instagram"
-                className="w-10 h-10 rounded-full bg-primary text-on-primary border-2 border-secondary flex items-center justify-center hover:bg-tertiary transition-colors"
-              >
-                <Instagram className="w-4 h-4" aria-hidden="true" />
-              </a>
+              <div className="flex items-center gap-3">
+                <a
+                  href={BUSINESS_CONTACT.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow SSF Onion on Instagram"
+                  title="SSF Onion on Instagram"
+                  style={{
+                    background:
+                      'linear-gradient(45deg, #F58529 0%, #DD2A7B 50%, #8134AF 82%, #515BD4 100%)',
+                  }}
+                  className="w-10 h-10 rounded-full text-white border border-white/30 flex items-center justify-center hover:scale-105 transition-transform shadow-sm"
+                >
+                  <Instagram className="w-5 h-5" aria-hidden="true" />
+                </a>
 
-              <a
-                href={BUSINESS_CONTACT.facebookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow SSF Onion on Facebook"
-                title="SSF Onion on Facebook"
-                className="w-10 h-10 rounded-full bg-primary text-on-primary border-2 border-secondary flex items-center justify-center hover:bg-tertiary transition-colors"
-              >
-                <Facebook className="w-4 h-4" aria-hidden="true" />
-              </a>
+                <a
+                  href={BUSINESS_CONTACT.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow SSF Onion on Facebook"
+                  title="SSF Onion on Facebook"
+                  className="w-10 h-10 rounded-full bg-[#1877F2] hover:bg-[#166FE5] text-white border border-white/30 flex items-center justify-center hover:scale-105 transition-all shadow-sm"
+                >
+                  <Facebook className="w-5 h-5" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
 
