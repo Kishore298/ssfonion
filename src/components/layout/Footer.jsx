@@ -1,5 +1,6 @@
-import { Mail, MapPin, MessageCircle, Phone, ArrowUpRight, Facebook, Instagram } from 'lucide-react';
+import { Mail, MapPin, Phone, ArrowUpRight, Facebook, Instagram } from 'lucide-react';
 import { BUSINESS_CONTACT, NAV_LINKS } from '../../data/navigation';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 
 export function Footer() {
   const whatsappRateUrl = `https://wa.me/${BUSINESS_CONTACT.whatsappNumber}?text=${encodeURIComponent(
@@ -80,7 +81,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-whatsapp text-on-whatsapp border-2 border-secondary px-4 py-2 font-label text-label-sm hover:bg-whatsapp-hover transition-colors whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
                 <span>WhatsApp Updates</span>
               </a>
 

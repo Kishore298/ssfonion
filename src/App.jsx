@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
-import { MessageCircle } from 'lucide-react';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
 import { About } from './components/sections/About';
@@ -11,6 +10,7 @@ import { PartnershipModels } from './components/sections/PartnershipModels';
 import { TrustStrip } from './components/sections/TrustStrip';
 import { WhySSF } from './components/sections/WhySSF';
 import { ZoneNetwork } from './components/sections/ZoneNetwork';
+import { WhatsAppIcon } from './components/ui/WhatsAppIcon';
 import { BUSINESS_CONTACT } from './data/navigation';
 import { ZONE_BY_FORM_VALUE, ZONE_BY_ID } from './data/zones';
 import { useActiveSection } from './hooks/useActiveSection';
@@ -53,7 +53,7 @@ export default function App() {
           </title>
           <meta
             name="description"
-            content="Start or scale your wholesale onion business in Tamil Nadu since 2012. Direct Nashik & multi-state onion sourcing from 2–3 tons up to 30-ton truckloads across 5 Tamil Nadu booking zones."
+            content="Start or scale your wholesale onion business in Tamil Nadu since 1992. Direct Nashik & multi-state onion sourcing from 2–3 tons up to 30-ton truckloads across 5 Tamil Nadu booking zones."
           />
           <meta
             property="og:title"
@@ -100,9 +100,9 @@ export default function App() {
             rel="noopener noreferrer"
             aria-label="Chat with SSF Onion on WhatsApp"
             title="Chat with SSF Onion on WhatsApp"
-            className="fixed bottom-3.5 right-3.5 sm:bottom-6 sm:right-6 z-40 inline-flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-whatsapp text-on-whatsapp border-2 border-outline shadow-brutal hover:-translate-y-1 hover:bg-whatsapp-hover active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface"
+            className="fixed bottom-3.5 right-3.5 sm:bottom-6 sm:right-6 z-40 inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-whatsapp text-on-whatsapp border-2 border-outline shadow-brutal hover:-translate-y-1 hover:bg-whatsapp-hover active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface"
           >
-            <MessageCircle className="w-5 h-5 sm:w-7 sm:h-7" strokeWidth={2.2} aria-hidden="true" />
+            <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7" />
           </a>
         </div>
       </MotionConfig>

@@ -1,7 +1,8 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, MessageCircle, Phone } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
 import { BUSINESS_CONTACT, NAV_LINKS } from '../../data/navigation';
 import { Button } from '../ui/Button';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 
 export function MobileMenu({ isOpen, onClose, activeSectionId }) {
   const prefersReducedMotion = useReducedMotion();
@@ -86,7 +87,7 @@ export function MobileMenu({ isOpen, onClose, activeSectionId }) {
                     onClick={handleNavClick}
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-whatsapp text-on-whatsapp border-2 border-outline px-4 py-3 font-label text-label-md"
                   >
-                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                    <WhatsAppIcon className="w-4 h-4" />
                     <span>WhatsApp</span>
                   </a>
                 </div>

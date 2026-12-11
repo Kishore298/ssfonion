@@ -7,7 +7,6 @@ import {
   ArrowRight,
   CheckCircle2,
   Loader2,
-  MessageCircle,
   Phone,
 } from 'lucide-react';
 import { BUSINESS_CONTACT } from '../../data/navigation';
@@ -18,6 +17,7 @@ import { submitBookingEnquiry } from '../../services/bookingService';
 import { AnimatedSection } from '../ui/AnimatedSection';
 import { Button } from '../ui/Button';
 import { FormInput } from '../ui/FormInput';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 
 const SUPPORTING_BENEFITS = [
   'Daily Nashik Mandi Rates',
@@ -41,6 +41,7 @@ export function BookingSection({
     register,
     handleSubmit,
     setValue,
+    resetField,
     watch,
     formState: { errors, isSubmitting },
   } = useForm({
@@ -81,6 +82,10 @@ export function BookingSection({
         result,
         errorMessage: '',
       });
+      if (result.mode === 'api') {
+        resetField('fullName');
+        resetField('phone');
+      }
     } catch (err) {
       setSubmitState({
         status: 'error',
@@ -166,7 +171,7 @@ export function BookingSection({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-whatsapp text-on-whatsapp border-2 border-outline px-3.5 sm:px-4 py-1.5 sm:py-2 font-label text-xs sm:text-label-sm shadow-brutal-sm hover:bg-whatsapp-hover transition-colors"
             >
-              <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+              <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span>WhatsApp Desk</span>
             </a>
           </div>
@@ -196,7 +201,7 @@ export function BookingSection({
                 inputMode="tel"
                 required
                 icon={Phone}
-                placeholder="+91 63806 49577"
+                placeholder="Enter your 10-digit mobile number"
                 error={errors.phone?.message}
                 {...register('phone')}
               />
@@ -330,30 +335,34 @@ export function BookingSection({
                     />
                     <div className="font-body text-body-sm leading-relaxed">
                       <p className="font-bold text-on-surface">
-                        {submitState.result.popupBlocked
+                        {submitState.result.mode === 'api'
+                          ? 'Thank you! Your booking enquiry has been saved.'
+                          : submitState.result.popupBlocked
                           ? 'Enquiry ready — tap below to send on WhatsApp.'
                           : 'WhatsApp enquiry opened! Our team will reply shortly.'}
                       </p>
                       <p className="mt-1">
-                        Booking details for{' '}
+                        Our zonal coordinator for{' '}
                         <strong>{submitState.result.payload.zone} Zone</strong> (
-                        <strong>{submitState.result.payload.loadQuantity}</strong>) have been
-                        prepared with today&apos;s rate request.
+                        <strong>{submitState.result.payload.loadQuantity}</strong>) will reach out
+                        shortly with today&apos;s Nashik mandi rates and dispatch slot details.
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3">
-                    <a
-                      href={submitState.result.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-whatsapp text-on-whatsapp border-2 border-outline px-4 py-2 font-label text-label-sm shadow-brutal-sm hover:bg-whatsapp-hover transition-colors"
-                    >
-                      <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                      <span>Open WhatsApp Enquiry</span>
-                    </a>
-                  </div>
+                  {submitState.result.mode !== 'api' && (
+                    <div className="flex flex-wrap items-center gap-3">
+                      <a
+                        href={submitState.result.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-whatsapp text-on-whatsapp border-2 border-outline px-4 py-2 font-label text-label-sm shadow-brutal-sm hover:bg-whatsapp-hover transition-colors"
+                      >
+                        <WhatsAppIcon className="w-4 h-4" />
+                        <span>Open WhatsApp Enquiry</span>
+                      </a>
+                    </div>
+                  )}
                 </motion.div>
               )}
             </AnimatePresence>

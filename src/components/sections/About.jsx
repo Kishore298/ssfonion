@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { AlertCircle, ArrowDown, CheckCircle2, Truck } from 'lucide-react';
+import { AlertCircle, ArrowDown, CheckCircle2, MapPin, ShieldCheck, Truck } from 'lucide-react';
 import { BARRIER_BREAKDOWN } from '../../data/partnerships';
 import { staggerContainer, staggerItem, VIEWPORT_ONCE } from '../../lib/animations';
 import { AnimatedSection } from '../ui/AnimatedSection';
@@ -11,6 +11,19 @@ const ENTRY_BARRIERS = [
   'Significant financial investment risk for smaller traders',
 ];
 
+const TRUST_HIGHLIGHTS = [
+  {
+    icon: ShieldCheck,
+    label: 'Est. 1992 Legacy',
+    detail: '30+ years of direct mandi procurement & grading',
+  },
+  {
+    icon: MapPin,
+    label: 'Koyambedu Hub',
+    detail: 'Wholesale base at Periyar Vegetable Market, Chennai',
+  },
+];
+
 export function About() {
   const prefersReducedMotion = useReducedMotion();
   const originModel = BARRIER_BREAKDOWN[0];
@@ -18,49 +31,76 @@ export function About() {
 
   return (
     <section id="about" className="py-10 sm:py-16 lg:py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 items-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 items-stretch">
         {/* Left Editorial Copy */}
-        <AnimatedSection className="lg:col-span-6 flex flex-col gap-3.5 sm:gap-5">
-          <span className="inline-flex w-fit items-center rounded-full bg-secondary text-on-secondary border-2 border-outline px-3 sm:px-3.5 py-0.5 sm:py-1 font-label text-[11px] sm:text-label-sm uppercase tracking-wider shadow-brutal-sm">
-            About SSF Onion • Est. 2012
-          </span>
+        <AnimatedSection className="lg:col-span-6 flex flex-col justify-between gap-5">
+          <div className="flex flex-col gap-3.5 sm:gap-5">
+            <span className="inline-flex w-fit items-center rounded-full bg-secondary text-on-secondary border-2 border-outline px-3 sm:px-3.5 py-0.5 sm:py-1 font-label text-[11px] sm:text-label-sm uppercase tracking-wider shadow-brutal-sm">
+              About SSF Onion • Est. 1992
+            </span>
 
-          <h2 className="font-headline text-[25px] leading-[30px] sm:text-headline-lg-mobile lg:text-headline-lg uppercase text-on-surface text-balance">
-            Who Said You Need a 30-Ton Truckload to Become a Wholesale Onion Trader?
-          </h2>
+            <h2 className="font-headline text-[25px] leading-[30px] sm:text-headline-lg-mobile lg:text-headline-lg uppercase text-on-surface text-balance">
+              Who Said You Need a 30-Ton Truckload to Become a Wholesale Onion Trader?
+            </h2>
 
-          <p className="font-body text-sm sm:text-body-md text-on-surface max-w-prose text-pretty leading-relaxed">
-            Since 2012, SSF Onion has been sourcing premium-grade onions directly from Nashik
-            (Maharashtra) and major onion-producing states across India to supply Tamil Nadu&apos;s
-            wholesale markets.
-          </p>
+            <p className="font-body text-sm sm:text-body-md text-on-surface max-w-prose text-pretty leading-relaxed">
+              Since 1992, SSF Onion has been sourcing premium-grade onions directly from Nashik
+              (Maharashtra) and major onion-producing states across India to supply Tamil Nadu&apos;s
+              wholesale markets.
+            </p>
 
-          {/* The 30-Ton Barrier Explanation */}
-          <div className="rounded-xl bg-surface-container border-2 border-outline p-4 sm:p-5 shadow-brutal flex flex-col gap-2.5 sm:gap-3">
-            <div className="flex items-start gap-2 text-primary font-label text-xs sm:text-label-md uppercase tracking-wide leading-snug">
-              <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 mt-0.5 shrink-0" aria-hidden="true" />
-              <span>Why Traders Hesitate: The 30-Ton Entry Barrier</span>
+            {/* The 30-Ton Barrier Explanation */}
+            <div className="rounded-xl bg-surface-container border-2 border-outline p-4 sm:p-5 shadow-brutal flex flex-col gap-2.5 sm:gap-3">
+              <div className="flex items-start gap-2 text-primary font-label text-xs sm:text-label-md uppercase tracking-wide leading-snug">
+                <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 mt-0.5 shrink-0" aria-hidden="true" />
+                <span>Why Traders Hesitate: The 30-Ton Entry Barrier</span>
+              </div>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
+                {ENTRY_BARRIERS.map((barrier) => (
+                  <li
+                    key={barrier}
+                    className="flex items-start gap-2 font-body text-xs sm:text-body-sm text-muted leading-snug"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
+                    <span>{barrier}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
-              {ENTRY_BARRIERS.map((barrier) => (
-                <li
-                  key={barrier}
-                  className="flex items-start gap-2 font-body text-xs sm:text-body-sm text-muted leading-snug"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
-                  <span>{barrier}</span>
-                </li>
-              ))}
-            </ul>
+
+            <div className="flex items-start gap-2.5 sm:gap-3 rounded-xl bg-secondary/50 border-2 border-outline p-3.5 sm:p-4">
+              <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-primary mt-0.5 shrink-0" aria-hidden="true" />
+              <p className="font-body text-xs sm:text-body-md text-on-surface text-pretty leading-relaxed">
+                SSF Onion removes this barrier through flexible sourcing and structured partnership
+                models—enabling small and mid-sized traders across Tamil Nadu to access direct
+                origin supply without heavy capital lock-in.
+              </p>
+            </div>
           </div>
 
-          <div className="flex items-start gap-2.5 sm:gap-3 rounded-xl bg-secondary/50 border-2 border-outline p-3.5 sm:p-4">
-            <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-primary mt-0.5 shrink-0" aria-hidden="true" />
-            <p className="font-body text-xs sm:text-body-md text-on-surface text-pretty leading-relaxed">
-              SSF Onion removes this barrier through flexible sourcing and structured partnership
-              models—enabling small and mid-sized traders across Tamil Nadu to access direct
-              origin supply without heavy capital lock-in.
-            </p>
+          {/* Grounded Wholesale Trust Proof Cards — balances left/right editorial height */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {TRUST_HIGHLIGHTS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.label}
+                  className="rounded-xl bg-surface-container border-2 border-outline-subtle p-4 flex items-start gap-3"
+                >
+                  <div className="w-9 h-9 rounded-full bg-secondary border border-outline flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4 text-primary" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-label text-xs uppercase text-primary tracking-wide">
+                      {item.label}
+                    </p>
+                    <p className="font-body text-xs text-muted leading-snug mt-0.5">
+                      {item.detail}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </AnimatedSection>
 

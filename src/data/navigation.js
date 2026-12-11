@@ -17,5 +17,5 @@ export const BUSINESS_CONTACT = {
   facebookUrl: 'https://www.facebook.com/profile.php?id=61596462346675',
   instagramUrl: 'https://www.instagram.com/ssfonion/',
   headOffice: 'Shop No. M32, Periyar Vegetable Market, Koyambedu — Chennai, India, 600107',
-  establishedDisplay: 'Est. 2012',
+  establishedDisplay: 'Est. 1992',
 };

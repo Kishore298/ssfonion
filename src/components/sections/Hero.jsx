@@ -45,7 +45,7 @@ export function Hero() {
           >
             <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary shrink-0" aria-hidden="true" />
             <span className="font-label text-[10.5px] sm:text-label-sm uppercase tracking-wider">
-              Trusted in Wholesale Onion Trade Since 2012
+              Trusted in Wholesale Onion Trade Since 1992
             </span>
           </motion.div>
 

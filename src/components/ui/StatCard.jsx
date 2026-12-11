@@ -16,7 +16,7 @@ export function StatCard({ stat }) {
   const prefersReducedMotion = useReducedMotion();
   const Icon = ICON_MAP[stat.iconName] || History;
 
-  const startValue = stat.id === 'legacy' ? 2000 : 0;
+  const startValue = stat.id === 'legacy' ? 1975 : 0;
   const [displayCount, setDisplayCount] = useState(
     stat.numericTarget ?? 0
   );

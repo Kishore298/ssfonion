@@ -2,7 +2,7 @@ import { BUSINESS_CONTACT } from '../data/navigation';
 import { normalizeIndianPhone } from '../lib/validation';
 
 const BOOKING_API_URL = import.meta.env.VITE_BOOKING_API_URL?.trim() || '';
-const BOOKING_MODE = import.meta.env.VITE_BOOKING_MODE?.trim() || 'whatsapp';
+const BOOKING_MODE = import.meta.env.VITE_BOOKING_MODE?.trim() || 'api';
 const WHATSAPP_TARGET =
   import.meta.env.VITE_WHATSAPP_NUMBER?.trim() || BUSINESS_CONTACT.whatsappNumber;
 
@@ -24,7 +24,7 @@ export function buildWhatsAppEnquiryUrl(payload) {
 
 export function getBookingIntegrationMode() {
   if (BOOKING_API_URL) return 'api';
-  if (BOOKING_MODE === 'whatsapp' || !BOOKING_API_URL) return 'whatsapp';
+  if (BOOKING_MODE === 'whatsapp') return 'whatsapp';
   return 'whatsapp';
 }
 
@@ -47,14 +47,14 @@ export async function submitBookingEnquiry(formData) {
 
   if (mode === 'api') {
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+    const timeoutId = window.setTimeout(() => controller.abort(), 15000);
 
     try {
+      // text/plain avoids CORS preflight OPTIONS on Google Apps Script Web Apps
       const response = await fetch(BOOKING_API_URL, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
+          'Content-Type': 'text/plain;charset=utf-8',
         },
         body: JSON.stringify(payload),
         signal: controller.signal,
@@ -63,12 +63,15 @@ export async function submitBookingEnquiry(formData) {
       if (!response.ok) {
         const errorText = await response.text().catch(() => '');
         throw new Error(
-          errorText || `Booking API responded with status ${response.status}.`
+          errorText || `Booking service responded with status ${response.status}.`
         );
       }
 
-      const data = await response.json().catch(() => ({}));
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      const data = await response.json().catch(() => ({ ok: true }));
+      if (data && data.ok === false) {
+        throw new Error(data.error || 'Could not save enquiry to Google Sheets.');
+      }
+
       return {
         ok: true,
         mode: 'api',
@@ -78,7 +81,7 @@ export async function submitBookingEnquiry(formData) {
       };
     } catch (err) {
       if (err.name === 'AbortError') {
-        throw new Error('Request timed out. Please try again or contact us on WhatsApp.');
+        throw new Error('Request timed out. Please try again or reach us on WhatsApp.');
       }
       throw err;
     } finally {

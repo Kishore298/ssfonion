@@ -114,11 +114,11 @@ export const TRUST_STATS = [
   {
     id: 'legacy',
     iconName: 'History',
-    numericTarget: 2012,
+    numericTarget: 1992,
     prefix: 'Since ',
     suffix: '',
-    staticLabel: 'Since 2012',
-    description: 'Wholesale market experience across Tamil Nadu.',
+    staticLabel: 'Since 1992',
+    description: 'Over 30 years of wholesale market experience across Tamil Nadu.',
   },
   {
     id: 'sourcing',

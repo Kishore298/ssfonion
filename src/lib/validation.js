@@ -34,7 +34,7 @@ export const bookingSchema = z.object({
     .min(1, 'Phone or WhatsApp number is required.')
     .refine(
       (val) => normalizeIndianPhone(val) !== null,
-      'Enter a valid 10-digit Indian mobile number (e.g. +91 63806 49577).'
+      'Enter a valid 10-digit Indian mobile number (e.g. 98765 43210).'
     ),
   zone: z.enum(VALID_ZONES, {
     errorMap: () => ({ message: 'Please select your Tamil Nadu distribution zone.' }),
