@@ -53,6 +53,7 @@ export async function submitBookingEnquiry(formData) {
       // text/plain avoids CORS preflight OPTIONS on Google Apps Script Web Apps
       const response = await fetch(BOOKING_API_URL, {
         method: 'POST',
+        redirect: 'follow',
         headers: {
           'Content-Type': 'text/plain;charset=utf-8',
         },
@@ -82,6 +83,11 @@ export async function submitBookingEnquiry(formData) {
     } catch (err) {
       if (err.name === 'AbortError') {
         throw new Error('Request timed out. Please try again or reach us on WhatsApp.');
+      }
+      if (err instanceof TypeError) {
+        throw new Error(
+          'Unable to reach Google Sheets Web App (check that "Who has access" is set to "Anyone").'
+        );
       }
       throw err;
     } finally {

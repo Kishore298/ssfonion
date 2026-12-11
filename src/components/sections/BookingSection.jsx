@@ -30,6 +30,7 @@ export function BookingSection({
   selectedZoneValue,
   selectedLoadQuantity,
   onZoneFormChange,
+  onLoadQuantityChange,
 }) {
   const prefersReducedMotion = useReducedMotion();
   const [submitState, setSubmitState] = useState({
@@ -55,22 +56,21 @@ export function BookingSection({
     },
   });
 
-  const watchedZone = watch('zone');
   const watchedQuantity = watch('loadQuantity');
 
-  // Synchronize zone when user clicks a zone on the Tamil Nadu map
+  // Synchronize zone only when external zone prop changes (e.g. from the map)
   useEffect(() => {
-    if (selectedZoneValue && selectedZoneValue !== watchedZone) {
+    if (selectedZoneValue) {
       setValue('zone', selectedZoneValue, { shouldValidate: true });
     }
-  }, [selectedZoneValue, setValue, watchedZone]);
+  }, [selectedZoneValue, setValue]);
 
-  // Synchronize load quantity when user clicks a partnership CTA
+  // Synchronize load quantity only when external prop changes (e.g. from partnership CTAs)
   useEffect(() => {
-    if (selectedLoadQuantity && selectedLoadQuantity !== watchedQuantity) {
+    if (selectedLoadQuantity) {
       setValue('loadQuantity', selectedLoadQuantity, { shouldValidate: true });
     }
-  }, [selectedLoadQuantity, setValue, watchedQuantity]);
+  }, [selectedLoadQuantity, setValue]);
 
   const onSubmit = async (data) => {
     if (isSubmitting) return;
@@ -102,6 +102,14 @@ export function BookingSection({
     onChange: (e) => {
       if (onZoneFormChange) {
         onZoneFormChange(e.target.value);
+      }
+    },
+  });
+
+  const loadQuantityField = register('loadQuantity', {
+    onChange: (e) => {
+      if (onLoadQuantityChange) {
+        onLoadQuantityChange(e.target.value);
       }
     },
   });
@@ -249,7 +257,7 @@ export function BookingSection({
                         type="radio"
                         value={option.value}
                         className="sr-only"
-                        {...register('loadQuantity')}
+                        {...loadQuantityField}
                       />
                       <div
                         className={`relative rounded-md border-2 p-3.5 sm:p-4 h-full flex flex-col justify-between gap-2 transition-all duration-150 ${

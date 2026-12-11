@@ -88,6 +88,9 @@ export default function App() {
               selectedZoneValue={activeZone.formValue}
               selectedLoadQuantity={selectedLoadQuantity}
               onZoneFormChange={handleZoneFormChange}
+              onLoadQuantityChange={(quantityVal) =>
+                setSelectedLoadQuantity(quantityVal)
+              }
             />
           </main>
 
