@@ -31,9 +31,9 @@ export function About() {
 
   return (
     <section id="about" className="py-10 sm:py-16 lg:py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 items-stretch">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 items-center">
         {/* Left Editorial Copy */}
-        <AnimatedSection className="lg:col-span-6 flex flex-col justify-between gap-5">
+        <AnimatedSection className="lg:col-span-6 flex flex-col gap-4 sm:gap-5">
           <div className="flex flex-col gap-3.5 sm:gap-5">
             <span className="inline-flex w-fit items-center rounded-full bg-secondary text-on-secondary border-2 border-outline px-3 sm:px-3.5 py-0.5 sm:py-1 font-label text-[11px] sm:text-label-sm uppercase tracking-wider shadow-brutal-sm">
               About SSF Onion • Est. 1992
@@ -78,14 +78,14 @@ export function About() {
             </div>
           </div>
 
-          {/* Grounded Wholesale Trust Proof Cards — balances left/right editorial height */}
+          {/* Grounded Wholesale Trust Proof Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {TRUST_HIGHLIGHTS.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.label}
-                  className="rounded-xl bg-surface-container border-2 border-outline-subtle p-4 flex items-start gap-3"
+                  className="rounded-xl bg-surface-container border-2 border-outline p-4 shadow-brutal-sm flex items-start gap-3"
                 >
                   <div className="w-9 h-9 rounded-full bg-secondary border border-outline flex items-center justify-center shrink-0">
                     <Icon className="w-4 h-4 text-primary" aria-hidden="true" />
@@ -105,7 +105,7 @@ export function About() {
         </AnimatedSection>
 
         {/* Right Column: Breaking the 30-Ton Barrier Visual Flow + Loading Photo */}
-        <div className="lg:col-span-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-5 sm:gap-6 items-stretch">
+        <div className="lg:col-span-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-5 items-stretch">
           <AnimatedSection
             delay={0.08}
             className="rounded-xl bg-surface-container border-2 border-outline p-3.5 sm:p-6 shadow-brutal h-full flex flex-col justify-between"

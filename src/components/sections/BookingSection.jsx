@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   AlertTriangle,
   ArrowRight,
+  Check,
   CheckCircle2,
   Loader2,
   Phone,
@@ -251,13 +252,36 @@ export function BookingSection({
                         {...register('loadQuantity')}
                       />
                       <div
-                        className={`rounded-md border-2 border-outline p-3.5 sm:p-4 h-full flex flex-row sm:flex-col items-center sm:items-start justify-between gap-2 sm:gap-1.5 transition-all duration-150 ${
+                        className={`relative rounded-md border-2 p-3.5 sm:p-4 h-full flex flex-col justify-between gap-2 transition-all duration-150 ${
                           isChecked
-                            ? 'bg-secondary shadow-[3px_3px_0_#A9470A]'
-                            : 'bg-surface hover:bg-secondary/45'
+                            ? 'bg-secondary border-primary ring-2 ring-primary/30 shadow-[4px_4px_0_#A9470A]'
+                            : 'bg-surface border-outline-subtle opacity-85 hover:opacity-100 hover:border-outline hover:bg-secondary/35'
                         }`}
                       >
-                        <div className="sm:order-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`font-label text-[10.5px] uppercase tracking-wider rounded-full px-2 py-0.5 ${
+                              isChecked
+                                ? 'bg-primary text-on-primary'
+                                : 'bg-surface-warm text-muted border border-outline-subtle'
+                            }`}
+                          >
+                            {option.badge}
+                          </span>
+
+                          <span
+                            aria-hidden="true"
+                            className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
+                              isChecked
+                                ? 'bg-primary border-primary text-on-primary'
+                                : 'bg-white border-outline/50'
+                            }`}
+                          >
+                            {isChecked && <Check className="w-3 h-3" strokeWidth={3} />}
+                          </span>
+                        </div>
+
+                        <div>
                           <span className="block font-headline text-headline-sm text-on-surface leading-tight">
                             {option.shortTitle}
                           </span>
@@ -265,9 +289,6 @@ export function BookingSection({
                             {option.subtitle}
                           </span>
                         </div>
-                        <span className="sm:order-1 font-label text-[11px] uppercase tracking-wider text-primary rounded-full bg-surface/90 border border-outline-subtle px-2.5 py-0.5 sm:bg-transparent sm:border-0 sm:p-0 shrink-0">
-                          {option.badge}
-                        </span>
                       </div>
                     </label>
                   );

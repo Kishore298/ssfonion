@@ -34,6 +34,15 @@
     color: var(--ssf-text-main);
     overflow-x: hidden;
   }
+
+  /* Prevent browser autofill from overriding cream input background with blue */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #FCF8EC inset;
+    -webkit-text-fill-color: #141414;
+    transition: background-color 5000s ease-in-out 0s;
+  }
 }
 
 /* Authentic subtle wholesale paper-grain backdrop texture */
