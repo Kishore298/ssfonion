@@ -30,6 +30,13 @@ export const LOAD_QUANTITY_OPTIONS = [
     subtitle: '(Sourcing Partner)',
     badge: 'Full Load',
   },
+  {
+    id: 'export',
+    value: 'Export Load',
+    shortTitle: 'Export Load',
+    subtitle: '(International / Custom)',
+    badge: 'Export',
+  },
 ];
 
 export const PARTNERSHIP_MODELS = [

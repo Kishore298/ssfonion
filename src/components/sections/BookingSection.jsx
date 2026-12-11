@@ -248,7 +248,7 @@ export function BookingSection({
                 Required Load Quantity <span className="text-primary">*</span>
               </legend>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {LOAD_QUANTITY_OPTIONS.map((option) => {
                   const isChecked = watchedQuantity === option.value;
                   return (
